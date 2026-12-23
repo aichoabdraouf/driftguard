@@ -1,0 +1,26 @@
+{
+  "backend": "shap",
+  "folds": 12,
+  "mean_pairwise_spearman": 0.8988,
+  "min_pairwise_spearman": 0.7673,
+  "top5_feature_frequency": {
+    "rdp_enabled": 12,
+    "smbv1_enabled": 12,
+    "weak_password_policy": 12,
+    "firewall_disabled": 12,
+    "defender_disabled": 6,
+    "days_since_patch": 6
+  },
+  "mean_abs_shap": {
+    "smbv1_enabled": 7.542,
+    "weak_password_policy": 6.214,
+    "firewall_disabled": 5.77,
+    "rdp_enabled": 5.025,
+    "defender_disabled": 4.787,
+    "days_since_patch": 4.756,
+    "network_exposure=isolated": 3.767,
+    "patch_overdue": 2.364,
+    "asset_criticality": 2.264,
+    "data_sensitivity": 1.922
+  }
+}

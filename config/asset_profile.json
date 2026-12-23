@@ -1,0 +1,10 @@
+{
+  "_comment": "Used only in real (windows) mode. Describe the machine DriftGuard runs on.",
+  "asset_role": "developer_laptop",
+  "asset_criticality": 2,
+  "network_exposure": "internal",
+  "user_privilege": "admin",
+  "data_sensitivity": 2,
+  "domain_joined": 0,
+  "is_mobile": 1
+}

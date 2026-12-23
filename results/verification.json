@@ -1,0 +1,20 @@
+{
+  "n_scenarios": 12,
+  "n_items": 108,
+  "independent_verifier": {
+    "accuracy": 1.0,
+    "detects_unfixed (recall)": 1.0,
+    "false_alarms_on_fixed": 0.0
+  },
+  "trust_exit_code": {
+    "accuracy": 0.4444,
+    "detects_unfixed (recall)": 0.0,
+    "false_alarms_on_fixed": 0.0
+  },
+  "verifier_accuracy_by_outcome": {
+    "failed": 1.0,
+    "full": 1.0,
+    "partial": 1.0
+  },
+  "note": "Constructed cases: this checks that the verification logic is correct, it is not a statistical result. Real evidence needs runs on a Windows 11 VM."
+}

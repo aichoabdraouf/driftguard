@@ -1,0 +1,33 @@
+column,file,type,description
+snapshot_id,snapshots+items,id,One device state at one moment
+scenario_id,snapshots+items,id,Scenario S01-S12 (asset profile); use for leave-one-scenario-out split
+asset_role,snapshots,category,Role of the machine (domain_controller, file_server, ...)
+asset_criticality,snapshots,int 1-3,Business criticality
+network_exposure,snapshots,category,isolated / internal / dmz / internet_facing
+user_privilege,snapshots,category,standard / admin / service
+data_sensitivity,snapshots,int 1-3,Sensitivity of data on the machine
+domain_joined,snapshots,0/1,Joined to a domain
+is_mobile,snapshots,0/1,Laptop that leaves the office
+open_ports,snapshots,int,Number of listening ports
+local_admin_count,snapshots,int,Local administrators
+days_since_patch,snapshots,int,Days since last update
+min_password_length,snapshots,int,Minimum password length setting
+password_complexity,snapshots,0/1,Complexity policy on
+rdp_nla_enabled,snapshots,0/1,NLA on (1 when RDP is off)
+firewall_disabled,snapshots,0/1,Drift flag (1 = deviates from baseline)
+rdp_enabled,snapshots,0/1,Drift flag
+weak_password_policy,snapshots,0/1,Drift flag (length<8 or no complexity)
+smbv1_enabled,snapshots,0/1,Drift flag
+guest_account_enabled,snapshots,0/1,Drift flag
+defender_disabled,snapshots,0/1,Drift flag
+bitlocker_disabled,snapshots,0/1,Drift flag
+audit_policy_disabled,snapshots,0/1,Drift flag
+secure_boot_disabled,snapshots,0/1,Drift flag
+patch_overdue,snapshots,0/1,Drift flag (days_since_patch>45)
+n_drifts,snapshots,int,Number of drift flags
+risk_score_gt,snapshots,float 0-100,TARGET (regression): ground-truth device risk
+risk_label_gt,snapshots,category,TARGET (classification): Low<25 / Medium<50 / High<75 / Critical
+setting,items,category,Drifted setting in the snapshot
+item_score_gt,items,float 0-100,Ground-truth priority of this drift item
+relevance_grade_gt,items,int 0-4,Graded relevance for nDCG
+rank_gt,items,int,Rank of the item inside its snapshot (1 = fix first)

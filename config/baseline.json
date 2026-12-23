@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "description": "Expected (secure) state of a Windows 11 machine. expected=0 means the drift flag must be 0.",
+  "thresholds": {"min_password_length": 8, "patch_max_days": 45},
+  "label_thresholds": [25, 50, 75],
+  "label_names": ["Low", "Medium", "High", "Critical"],
+  "risk_threshold": 55,
+  "criticality_multiplier": {"1": 0.6, "2": 1.0, "3": 1.5},
+  "settings": {
+    "firewall_disabled":     {"expected": 0, "weight": 40, "title": "Windows Firewall disabled",        "cis": "CIS Windows 11 Benchmark - Windows Defender Firewall profiles", "nist": "SC-7"},
+    "rdp_enabled":           {"expected": 0, "weight": 30, "title": "Remote Desktop enabled",           "cis": "CIS Windows 11 Benchmark - Remote Desktop Services",           "nist": "AC-17"},
+    "weak_password_policy":  {"expected": 0, "weight": 25, "title": "Weak password policy",             "cis": "CIS Windows 11 Benchmark - Account Policies / Password Policy", "nist": "IA-5"},
+    "smbv1_enabled":         {"expected": 0, "weight": 35, "title": "SMBv1 enabled",                    "cis": "CIS Windows 11 Benchmark - SMB v1 client/server",              "nist": "CM-7"},
+    "guest_account_enabled": {"expected": 0, "weight": 20, "title": "Guest account enabled",            "cis": "CIS Windows 11 Benchmark - Accounts: Guest account status",    "nist": "AC-2"},
+    "defender_disabled":     {"expected": 0, "weight": 35, "title": "Defender real-time protection off", "cis": "CIS Windows 11 Benchmark - Microsoft Defender Antivirus",      "nist": "SI-3"},
+    "bitlocker_disabled":    {"expected": 0, "weight": 25, "title": "BitLocker not protecting system drive", "cis": "CIS Windows 11 Benchmark - BitLocker Drive Encryption",    "nist": "SC-28"},
+    "audit_policy_disabled": {"expected": 0, "weight": 15, "title": "Logon auditing disabled",          "cis": "CIS Windows 11 Benchmark - Advanced Audit Policy",             "nist": "AU-2"},
+    "secure_boot_disabled":  {"expected": 0, "weight": 20, "title": "Secure Boot disabled",             "cis": "CIS Windows 11 Benchmark - firmware / Secure Boot",            "nist": "SI-7"},
+    "patch_overdue":         {"expected": 0, "weight": 30, "title": "Updates overdue",                  "cis": "CIS Windows 11 Benchmark - Windows Update",                    "nist": "SI-2"}
+  },
+  "note": "CIS section numbers are intentionally not given: confirm them against the benchmark version cited in the thesis. Weights are the naive rule-based weights used by the 'rules' comparison, not ground truth."
+}

@@ -1,0 +1,212 @@
+{
+  "_description": "Ground-truth rubric used by experiments/generate_dataset.py. Item score = exploitability x impact, adjusted by context. It is DIFFERENT from the weights in baseline.json (those are the naive rules under test). Synthetic: not an expert panel.",
+  "seed": 42,
+  "snapshots_per_scenario": 150,
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "asset_role": "domain_controller",
+      "asset_criticality": 3,
+      "network_exposure": "internal",
+      "user_privilege": "service",
+      "data_sensitivity": 3,
+      "domain_joined": 1,
+      "drift_probability": 0.15,
+      "is_mobile": 0
+    },
+    {
+      "scenario_id": "S02",
+      "asset_role": "file_server",
+      "asset_criticality": 3,
+      "network_exposure": "internal",
+      "user_privilege": "service",
+      "data_sensitivity": 3,
+      "domain_joined": 1,
+      "drift_probability": 0.3,
+      "is_mobile": 0
+    },
+    {
+      "scenario_id": "S03",
+      "asset_role": "web_server_dmz",
+      "asset_criticality": 3,
+      "network_exposure": "dmz",
+      "user_privilege": "service",
+      "data_sensitivity": 2,
+      "domain_joined": 0,
+      "drift_probability": 0.3,
+      "is_mobile": 0
+    },
+    {
+      "scenario_id": "S04",
+      "asset_role": "public_web_server",
+      "asset_criticality": 3,
+      "network_exposure": "internet_facing",
+      "user_privilege": "service",
+      "data_sensitivity": 2,
+      "domain_joined": 0,
+      "drift_probability": 0.25,
+      "is_mobile": 0
+    },
+    {
+      "scenario_id": "S05",
+      "asset_role": "hr_workstation",
+      "asset_criticality": 2,
+      "network_exposure": "internal",
+      "user_privilege": "standard",
+      "data_sensitivity": 3,
+      "domain_joined": 1,
+      "drift_probability": 0.25,
+      "is_mobile": 0
+    },
+    {
+      "scenario_id": "S06",
+      "asset_role": "finance_workstation",
+      "asset_criticality": 2,
+      "network_exposure": "internal",
+      "user_privilege": "standard",
+      "data_sensitivity": 3,
+      "domain_joined": 1,
+      "drift_probability": 0.2,
+      "is_mobile": 0
+    },
+    {
+      "scenario_id": "S07",
+      "asset_role": "developer_laptop",
+      "asset_criticality": 2,
+      "network_exposure": "internal",
+      "user_privilege": "admin",
+      "data_sensitivity": 2,
+      "domain_joined": 1,
+      "drift_probability": 0.45,
+      "is_mobile": 1
+    },
+    {
+      "scenario_id": "S08",
+      "asset_role": "sales_laptop_remote",
+      "asset_criticality": 1,
+      "network_exposure": "internet_facing",
+      "user_privilege": "standard",
+      "data_sensitivity": 1,
+      "domain_joined": 0,
+      "drift_probability": 0.4,
+      "is_mobile": 1
+    },
+    {
+      "scenario_id": "S09",
+      "asset_role": "reception_kiosk",
+      "asset_criticality": 1,
+      "network_exposure": "internal",
+      "user_privilege": "standard",
+      "data_sensitivity": 1,
+      "domain_joined": 0,
+      "drift_probability": 0.35,
+      "is_mobile": 0
+    },
+    {
+      "scenario_id": "S10",
+      "asset_role": "lab_test_machine",
+      "asset_criticality": 1,
+      "network_exposure": "isolated",
+      "user_privilege": "admin",
+      "data_sensitivity": 1,
+      "domain_joined": 0,
+      "drift_probability": 0.5,
+      "is_mobile": 0
+    },
+    {
+      "scenario_id": "S11",
+      "asset_role": "backup_server",
+      "asset_criticality": 3,
+      "network_exposure": "isolated",
+      "user_privilege": "service",
+      "data_sensitivity": 3,
+      "domain_joined": 1,
+      "drift_probability": 0.2,
+      "is_mobile": 0
+    },
+    {
+      "scenario_id": "S12",
+      "asset_role": "iot_gateway",
+      "asset_criticality": 2,
+      "network_exposure": "dmz",
+      "user_privilege": "service",
+      "data_sensitivity": 2,
+      "domain_joined": 0,
+      "drift_probability": 0.35,
+      "is_mobile": 0
+    }
+  ],
+  "settings": {
+    "firewall_disabled": {
+      "exploitability": 0.7,
+      "impact": 0.8,
+      "network_based": true
+    },
+    "rdp_enabled": {
+      "exploitability": 0.75,
+      "impact": 0.7,
+      "network_based": true
+    },
+    "weak_password_policy": {
+      "exploitability": 0.7,
+      "impact": 0.6,
+      "network_based": false
+    },
+    "smbv1_enabled": {
+      "exploitability": 0.85,
+      "impact": 0.85,
+      "network_based": true
+    },
+    "guest_account_enabled": {
+      "exploitability": 0.5,
+      "impact": 0.4,
+      "network_based": false
+    },
+    "defender_disabled": {
+      "exploitability": 0.6,
+      "impact": 0.8,
+      "network_based": false
+    },
+    "bitlocker_disabled": {
+      "exploitability": 0.2,
+      "impact": 0.7,
+      "network_based": false
+    },
+    "audit_policy_disabled": {
+      "exploitability": 0.1,
+      "impact": 0.4,
+      "network_based": false
+    },
+    "secure_boot_disabled": {
+      "exploitability": 0.3,
+      "impact": 0.6,
+      "network_based": false
+    },
+    "patch_overdue": {
+      "exploitability": 0.6,
+      "impact": 0.7,
+      "network_based": true
+    }
+  },
+  "exposure_multiplier": {
+    "isolated": 0.45,
+    "internal": 1.0,
+    "dmz": 1.3,
+    "internet_facing": 1.5
+  },
+  "item_scale": 0.95,
+  "item_noise_sd": 4.0,
+  "device_combine_factor": 0.75,
+  "device_noise_sd": 2.5,
+  "label_thresholds": [
+    25,
+    50,
+    75
+  ],
+  "relevance_cutoffs": [
+    15,
+    30,
+    50,
+    70
+  ]
+}
