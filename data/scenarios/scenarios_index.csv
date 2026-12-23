@@ -1,0 +1,13 @@
+scenario,source_snapshot,source_scenario_id,n_targets,targets,half_fix_used
+scenario_001,SN00017,S01,3,weak_password_policy smbv1_enabled rdp_enabled,False
+scenario_002,SN00158,S02,3,rdp_enabled smbv1_enabled firewall_disabled,False
+scenario_003,SN00334,S03,3,smbv1_enabled rdp_enabled firewall_disabled,True
+scenario_004,SN00452,S04,3,rdp_enabled weak_password_policy defender_disabled,False
+scenario_005,SN00672,S05,3,smbv1_enabled firewall_disabled rdp_enabled,False
+scenario_006,SN00855,S06,3,rdp_enabled firewall_disabled weak_password_policy,False
+scenario_007,SN00906,S07,3,smbv1_enabled rdp_enabled firewall_disabled,True
+scenario_008,SN01111,S08,3,smbv1_enabled rdp_enabled firewall_disabled,True
+scenario_009,SN01272,S09,3,defender_disabled rdp_enabled firewall_disabled,True
+scenario_010,SN01409,S10,3,defender_disabled guest_account_enabled weak_password_policy,False
+scenario_011,SN01580,S11,3,weak_password_policy defender_disabled smbv1_enabled,False
+scenario_012,SN01727,S12,3,smbv1_enabled firewall_disabled rdp_enabled,False

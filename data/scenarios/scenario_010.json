@@ -1,0 +1,148 @@
+{
+ "scenario": "scenario_010",
+ "source_snapshot": "SN01409",
+ "source_scenario_id": "S10",
+ "context": {
+  "asset_role": "lab_test_machine",
+  "network_exposure": "isolated",
+  "user_privilege": "admin",
+  "asset_criticality": 1,
+  "data_sensitivity": 1,
+  "domain_joined": 0,
+  "is_mobile": 0
+ },
+ "targets": [
+  "defender_disabled",
+  "guest_account_enabled",
+  "weak_password_policy"
+ ],
+ "pre_state": {
+  "firewall_disabled": 1,
+  "rdp_enabled": 1,
+  "smbv1_enabled": 1,
+  "guest_account_enabled": 1,
+  "defender_disabled": 1,
+  "bitlocker_disabled": 0,
+  "audit_policy_disabled": 1,
+  "secure_boot_disabled": 1,
+  "rdp_nla_enabled": 0,
+  "min_password_length": 12,
+  "password_complexity": 0,
+  "days_since_patch": 51,
+  "open_ports": 7,
+  "local_admin_count": 2
+ },
+ "outcomes": {
+  "full": {
+   "post_state": {
+    "firewall_disabled": 1,
+    "rdp_enabled": 1,
+    "smbv1_enabled": 1,
+    "guest_account_enabled": 0,
+    "defender_disabled": 0,
+    "bitlocker_disabled": 0,
+    "audit_policy_disabled": 1,
+    "secure_boot_disabled": 1,
+    "rdp_nla_enabled": 0,
+    "min_password_length": 12,
+    "password_complexity": 1,
+    "days_since_patch": 51,
+    "open_ports": 7,
+    "local_admin_count": 2
+   },
+   "command_reported": {
+    "defender_disabled": {
+     "exit_code": 0,
+     "message": "OK"
+    },
+    "guest_account_enabled": {
+     "exit_code": 0,
+     "message": "OK"
+    },
+    "weak_password_policy": {
+     "exit_code": 0,
+     "message": "OK"
+    }
+   },
+   "expected_verified": {
+    "defender_disabled": true,
+    "guest_account_enabled": true,
+    "weak_password_policy": true
+   }
+  },
+  "partial": {
+   "post_state": {
+    "firewall_disabled": 1,
+    "rdp_enabled": 1,
+    "smbv1_enabled": 1,
+    "guest_account_enabled": 1,
+    "defender_disabled": 0,
+    "bitlocker_disabled": 0,
+    "audit_policy_disabled": 1,
+    "secure_boot_disabled": 1,
+    "rdp_nla_enabled": 0,
+    "min_password_length": 12,
+    "password_complexity": 0,
+    "days_since_patch": 51,
+    "open_ports": 7,
+    "local_admin_count": 2
+   },
+   "command_reported": {
+    "defender_disabled": {
+     "exit_code": 0,
+     "message": "OK"
+    },
+    "guest_account_enabled": {
+     "exit_code": 0,
+     "message": "OK"
+    },
+    "weak_password_policy": {
+     "exit_code": 0,
+     "message": "OK"
+    }
+   },
+   "expected_verified": {
+    "defender_disabled": true,
+    "guest_account_enabled": false,
+    "weak_password_policy": false
+   }
+  },
+  "failed": {
+   "post_state": {
+    "firewall_disabled": 1,
+    "rdp_enabled": 1,
+    "smbv1_enabled": 1,
+    "guest_account_enabled": 1,
+    "defender_disabled": 1,
+    "bitlocker_disabled": 0,
+    "audit_policy_disabled": 1,
+    "secure_boot_disabled": 1,
+    "rdp_nla_enabled": 0,
+    "min_password_length": 12,
+    "password_complexity": 0,
+    "days_since_patch": 51,
+    "open_ports": 7,
+    "local_admin_count": 2
+   },
+   "command_reported": {
+    "defender_disabled": {
+     "exit_code": 0,
+     "message": "OK"
+    },
+    "guest_account_enabled": {
+     "exit_code": 0,
+     "message": "OK"
+    },
+    "weak_password_policy": {
+     "exit_code": 0,
+     "message": "OK"
+    }
+   },
+   "expected_verified": {
+    "defender_disabled": false,
+    "guest_account_enabled": false,
+    "weak_password_policy": false
+   }
+  }
+ }
+}

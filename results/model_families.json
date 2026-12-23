@@ -1,0 +1,35 @@
+{
+  "families": {
+    "linear (Ridge) | no_context": {
+      "MAE": 12.94,
+      "spearman": 0.686
+    },
+    "random_forest | no_context": {
+      "MAE": 12.03,
+      "spearman": 0.632
+    },
+    "gradient_boosting | no_context": {
+      "MAE": 12.09,
+      "spearman": 0.667
+    },
+    "linear (Ridge) | context": {
+      "MAE": 10.05,
+      "spearman": 0.81
+    },
+    "random_forest | context": {
+      "MAE": 10.67,
+      "spearman": 0.74
+    },
+    "gradient_boosting | context": {
+      "MAE": 7.86,
+      "spearman": 0.853
+    }
+  },
+  "shap_seed_stability": {
+    "seeds": 5,
+    "mean_jaccard_top5": 0.8,
+    "min_jaccard": 0.667
+  },
+  "shap_fidelity_vs_ablation_spearman": 0.989,
+  "note": "in-sample SHAP/ablation (explanations of the fitted model, not generalisation)"
+}

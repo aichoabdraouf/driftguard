@@ -1,0 +1,14 @@
+{
+  "description": "Context vector: what the machine is, where it sits and who uses it.",
+  "categorical": {
+    "asset_role": ["domain_controller","file_server","web_server_dmz","public_web_server","hr_workstation","finance_workstation","developer_laptop","sales_laptop_remote","reception_kiosk","lab_test_machine","backup_server","iot_gateway"],
+    "network_exposure": ["isolated","internal","dmz","internet_facing"],
+    "user_privilege": ["standard","admin","service"]
+  },
+  "numeric": {
+    "asset_criticality": [1, 3],
+    "data_sensitivity": [1, 3],
+    "domain_joined": [0, 1],
+    "is_mobile": [0, 1]
+  }
+}
